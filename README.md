@@ -1,6 +1,6 @@
 # Analizador de gastos personales
 
-Programa de consola que analiza un CSV de gastos ficticios. Permite obtener un resumen, calcular estadísticas por categoría, filtrar registros y crear gráficos.
+Programa de consola para explorar un conjunto de gastos ficticios. Permite consultar totales, obtener estadísticas, filtrar por categoría o mes y generar gráficos.
 
 ## Requisitos
 
@@ -8,46 +8,48 @@ Programa de consola que analiza un CSV de gastos ficticios. Permite obtener un r
 - pandas
 - matplotlib
 
-## Instalación y ejecución
+## Entorno virtual e instalación
 
-Desde la carpeta del proyecto, crear y activar un entorno virtual:
+Desde la carpeta del proyecto, crear un entorno virtual si todavía no tenés uno:
 
-```bash
+```powershell
 python -m venv .venv
+.venv\Scripts\Activate.ps1
 ```
 
-Windows:
+Con el entorno virtual activo, instalar las dependencias:
 
-```bash
-.venv\Scripts\activate
+```powershell
+python -m pip install -r requirements.txt
 ```
 
-Instalar las dependencias y ejecutar:
+Si ya activaste un entorno virtual para este proyecto, no hace falta crear otro.
 
-```bash
-pip install -r requirements.txt
+## Ejecutar
+
+```powershell
 python main.py
 ```
 
-## Menú
+## Opciones del menú
 
-1. Cargar los gastos desde `data/gastos.csv`.
-2. Consultar cantidad de registros, total y categorías.
-3. Consultar total, promedio y cantidad por categoría.
-4. Filtrar por categoría.
-5. Crear gráficos por categoría y evolución mensual.
+1. Cargar `data/gastos.csv` y validar sus columnas.
+2. Ver cantidad de gastos, total y categorías disponibles.
+3. Consultar total, promedio y cantidad de gastos por categoría.
+4. Filtrar por cualquier categoría del CSV o por número de mes (1 a 12).
+5. Crear gráficos. Si antes aplicaste un filtro, los gráficos usan los resultados de ese filtro; de lo contrario usan todos los gastos.
 6. Guardar `resumen.json` y salir.
 
-Los gráficos se guardan en `graficos/` y el registro de acciones en `analisis.log`.
+Los gráficos se guardan en `graficos/` como `gastos_por_categoria.png` y `gastos_por_mes.png`. Las acciones del programa se registran en `analisis.log`.
 
-## Datos
+## Datos de ejemplo
 
-El archivo `data/gastos.csv` contiene 150 registros sintéticos de ejemplo. No representa movimientos de una persona real.
+`data/gastos.csv` contiene 150 registros sintéticos del año 2025. Son datos ficticios, no representan los movimientos de una persona real. Las columnas son `id`, `fecha`, `categoria`, `descripcion`, `importe` y `medio_pago`.
 
-## Estructura
+## Estructura del proyecto
 
-- `main.py`: menú y coordinación del programa.
-- `analisis.py`: carga, validación, cálculos, filtros y exportación JSON.
-- `graficos.py`: generación de gráficos.
-- `data/gastos.csv`: datos sintéticos de ejemplo.
-
+- `main.py`: menú y coordinación del flujo.
+- `analisis.py`: lectura, validación, cálculos, filtros y exportación JSON.
+- `graficos.py`: creación y guardado de gráficos.
+- `data/gastos.csv`: datos sintéticos para probar el programa.
+- `requirements.txt`: dependencias externas.
