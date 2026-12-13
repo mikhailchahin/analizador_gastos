@@ -1,6 +1,6 @@
 # Analizador de gastos personales
 
-Programa de consola para explorar un conjunto de gastos ficticios. Permite consultar totales, obtener estadísticas, filtrar por categoría o mes y generar gráficos.
+Programa de consola para explorar un conjunto ficticio de gastos personales. Permite consultar totales y estadísticas, filtrar por categoría o mes, generar gráficos y guardar un resumen JSON.
 
 ## Requisitos
 
@@ -8,9 +8,9 @@ Programa de consola para explorar un conjunto de gastos ficticios. Permite consu
 - pandas
 - matplotlib
 
-## Entorno virtual e instalación
+## Preparar el entorno
 
-Desde la carpeta del proyecto, crear un entorno virtual si todavía no tenés uno:
+Desde esta carpeta, crear un entorno virtual si todavía no tenés uno:
 
 ```powershell
 python -m venv .venv
@@ -23,7 +23,7 @@ Con el entorno virtual activo, instalar las dependencias:
 python -m pip install -r requirements.txt
 ```
 
-Si ya activaste un entorno virtual para este proyecto, no hace falta crear otro.
+Si ya tenés un entorno virtual para el proyecto, activalo y omití el primer comando.
 
 ## Ejecutar
 
@@ -33,23 +33,34 @@ python main.py
 
 ## Opciones del menú
 
-1. Cargar `data/gastos.csv` y validar sus columnas.
-2. Ver cantidad de gastos, total y categorías disponibles.
-3. Consultar total, promedio y cantidad de gastos por categoría.
-4. Filtrar por cualquier categoría del CSV o por número de mes (1 a 12).
-5. Crear gráficos. Si antes aplicaste un filtro, los gráficos usan los resultados de ese filtro; de lo contrario usan todos los gastos.
-6. Guardar `resumen.json` y salir.
+| Opción | Acción |
+| --- | --- |
+| 1 | Carga el CSV y valida sus columnas y registros. |
+| 2 | Muestra la cantidad de gastos, el total y las categorías. |
+| 3 | Calcula total, promedio y cantidad por categoría. |
+| 4 | Filtra por el nombre de una categoría o por número de mes (1 a 12). |
+| 5 | Genera gráficos con los resultados filtrados, o con todos los gastos si no se aplicó un filtro. |
+| 6 | Guarda el resumen JSON y finaliza el programa. |
 
-Los gráficos se guardan en `graficos/` como `gastos_por_categoria.png` y `gastos_por_mes.png`. Las acciones del programa se registran en `analisis.log`.
+## Archivos generados
 
-## Datos de ejemplo
-
-`data/gastos.csv` contiene 150 registros sintéticos del año 2025. Son datos ficticios, no representan los movimientos de una persona real. Las columnas son `id`, `fecha`, `categoria`, `descripcion`, `importe` y `medio_pago`.
+- `graficos/gastos_por_categoria.png`: total por categoría.
+- `graficos/gastos_por_mes.png`: evolución mensual.
+- `resumen.json`: cantidad de registros, total y estadísticas por categoría.
+- `analisis.log`: acciones y errores del programa.
 
 ## Estructura del proyecto
 
-- `main.py`: menú y coordinación del flujo.
-- `analisis.py`: lectura, validación, cálculos, filtros y exportación JSON.
-- `graficos.py`: creación y guardado de gráficos.
-- `data/gastos.csv`: datos sintéticos para probar el programa.
+- `main.py`: punto de entrada y configuración del registro.
+- `configuracion.py`: rutas del proyecto y configuración de logging.
+- `menu.py`: interacción con la persona usuaria y flujo de opciones.
+- `analisis.py`: carga, validación, estadísticas, filtros y exportación JSON.
+- `graficos.py`: funciones independientes para cada gráfico.
+- `data/gastos.csv`: conjunto sintético de ejemplo.
 - `requirements.txt`: dependencias externas.
+
+## Datos de ejemplo
+
+El CSV contiene 150 registros sintéticos de 2025 y seis columnas: `id`, `fecha`, `categoria`, `descripcion`, `importe` y `medio_pago`. No corresponde a movimientos de una persona real.
+
+En este conjunto de ejemplo, el total es $6.962.293,81. Transporte es la categoría con mayor gasto acumulado: $1.231.003,28. Estos valores describen solamente los datos ficticios incluidos en el proyecto.
