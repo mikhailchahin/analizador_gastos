@@ -103,7 +103,7 @@ def ejecutar_menu():
                 gastos_filtrados = None
                 filtro_actual = None
                 print(f"Se cargaron {len(gastos)} gastos.")
-        elif opcion in {"2", "3", "4", "5"} and gastos is None:
+        elif opcion in {"2", "3", "4", "5", "6"} and gastos is None:
             print("Primero tenés que cargar los datos con la opción 1.")
             logging.warning(
                 "Se eligió la opción %s sin datos cargados",
